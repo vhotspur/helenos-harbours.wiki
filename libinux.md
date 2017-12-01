@@ -1,4 +1,22 @@
-# Building harbours to use musl libc
+# libinux
+
+## Comparison of libinux vs libposix in HelenOS
+
+```
++-----------------------+    +-----------------------+
+| app -> printf()       |    | app -> printf()       |
++-----------------------+    +-----------------------+
+| libposix/printf()     |    | musl/printf()         |
++-----------------------+    |     musl/writev()     |
+| libc/printf()         |    +-----------------------+
+|     IPC ...           |    | libinux/dispatcher()  |
++-----------------------+    +-----------------------+
+                             | libc/write()          |
+                             |     IPC ...           |
+                             +-----------------------+
+```
+
+## Building harbours to use musl libc
 
 ```shell
 #!/bin/sh
